@@ -1,0 +1,24 @@
+name: Export Hermes Docker Image
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull linux/arm64 image
+        run: docker pull --platform linux/arm64 nousresearch/hermes-agent:main
+
+      - name: Save image as tar
+        run: docker save nousresearch/hermes-agent:main -o hermes-agent-main-arm64.tar
+
+      - name: Compress tar
+        run: gzip -9 hermes-agent-main-arm64.tar
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hermes-agent-main-arm64
+          path: hermes-agent-main-arm64.tar.gz
+          retention-days: 3
